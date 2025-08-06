@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breakthrough Not Breakdown - Relationship Healing Game</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+        
+        .game-container {
+            width: 90%;
+            max-width: 800px;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            position: relative;
+            z-index: 10;
+        }
+        
+        .game-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .game-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #ff6b6b, #ffd166);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .game-subtitle {
+            font-size: 1.2rem;
+            color: #ffd166;
+            margin-bottom: 20px;
+        }
+        
+        .level-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+        }
+        
+        .level-number {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .level-title {
+            font-size: 1.2rem;
+            color: #ffd166;
+        }
+        
+        .game-area {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 20px;
+            min-height: 400px;
+            position: relative;
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .level-content {
+            text-align: center;
+            max-width: 600px;
+        }
+        
+        .level-description {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+        
+        .obstacle {
+            background: rgba(255, 107, 107, 0.2);
+            border: 2px solid #ff6b6b;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        
+        .choices {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .choice-btn {
+            background: linear-gradient(45deg, #4361ee, #3a0ca3);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            padding: 15px 20px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+        }
+        
+        .choice-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .choice-btn.correct {
+            background: linear-gradient(45deg, #06ffa5, #00b4d8);
+        }
+        
+        .choice-btn.incorrect {
+            background: linear-gradient(45deg, #ff5e5b, #c9184a);
+        }
+        
+        .feedback {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: 500;
+            display: none;
+        }
+        
+        .feedback.correct {
+            background: rgba(6, 255, 165, 0.2);
+            border: 2px solid #06ffa5;
+        }
+        
+        .feedback.incorrect {
+            background: rgba(255, 94, 91, 0.2);
+            border: 2px solid #ff5e5b;
+        }
+        
+        .next-btn {
+            background: linear-gradient(45deg, #ffd166, #ff9e00);
+            border: none;
+            border-radius: 10px;
+            color: #1a1a1a;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            display: none;
+        }
+        
+        .next-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+        }
+        
+        .sound-toggle {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .sound-toggle:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(45deg, #06ffa5, #00b4d8);
+            width: 1%;
+            transition: width 0.5s ease;
+        }
+        
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            display: none;
+        }
+        
+        .modal-content {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f);
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+        }
+        
+        .modal-title {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #ffd166;
+        }
+        
+        .modal-text {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+        
+        .modal-btn {
+            background: linear-gradient(45deg, #ffd166, #ff9e00);
+            border: none;
+            border-radius: 10px;
+            color: #1a1a1a;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .modal-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .start-screen {
+            text-align: center;
+        }
+        
+        .start-btn {
+            background: linear-gradient(45deg, #06ffa5, #00b4d8);
+            border: none;
+            border-radius: 10px;
+            color: #1a1a1a;
+            padding: 20px 40px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: all 0.3s ease;
+        }
+        
+        .start-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hearts-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .heart {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 107, 107, 0.7);
+            transform: rotate(45deg);
+            animation: float 10s linear infinite;
+        }
+        
+        .heart:before,
+        .heart:after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 107, 107, 0.7);
+            border-radius: 50%;
+        }
+        
+        .heart:before {
+            top: -10px;
+            left: 0;
+        }
+        
+        .heart:after {
+            left: -10px;
+            top: 0;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: rotate(45deg) translateY(100vh) scale(0);
+                opacity: 1;
+            }
+            100% {
+                transform: rotate(45deg) translateY(-100px) scale(1);
+                opacity: 0;
+            }
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+            margin-left: 10px;
+            vertical-align: middle;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .mini-game {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
+        
+        .mini-game-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #ffd166;
+        }
+        
+        .mini-game-instruction {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            text-align: center;
+            max-width: 600px;
+        }
+        
+        .word-scramble {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .letter-tile {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid #ffd166;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .letter-tile:hover {
+            background: rgba(255, 209, 102, 0.2);
+        }
+        
+        .letter-tile.selected {
+            background: rgba(6, 255, 165, 0.3);
+            border-color: #06ffa5;
+        }
+        
+        .word-display {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            letter-spacing: 5px;
+        }
+        
+        .check-word-btn {
+            background: linear-gradient(45deg, #06ffa5, #00b4d8);
+            border: none;
+            border-radius: 10px;
+            color: #1a1a1a;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .check-word-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .memory-game {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .memory-card {
+            width: 100px;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid #ffd166;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .memory-card:hover {
+            background: rgba(255, 209, 102, 0.2);
+        }
+        
+        .memory-card.flipped {
+            background: rgba(6, 255, 165, 0.3);
+            border-color: #06ffa5;
+        }
+        
+        .memory-card.matched {
+            background: rgba(6, 255, 165, 0.5);
+            border-color: #06ffa5;
+            cursor: default;
+        }
+        
+        .maze-game {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid #ffd166;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .maze-player {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #06ffa5;
+            border-radius: 50%;
+            top: 10px;
+            left: 10px;
+            transition: all 0.2s ease;
+        }
+        
+        .maze-wall {
+            position: absolute;
+            background: rgba(255, 107, 107, 0.7);
+        }
+        
+        .maze-exit {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #ffd166;
+            border-radius: 50%;
+            bottom: 10px;
+            right: 10px;
+        }
+        
+        .maze-controls {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            width: 150px;
+        }
+        
+        .maze-control-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid #ffd166;
+            border-radius: 10px;
+            color: white;
+            padding: 10px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .maze-control-btn:hover {
+            background: rgba(255, 209, 102, 0.2);
+        }
+        
+        .maze-control-btn:nth-child(2) {
+            grid-column: 2;
+        }
+        
+        .maze-control-btn:nth-child(3) {
+            grid-column: 1;
+        }
+        
+        .maze-control-btn:nth-child(4) {
+            grid-column: 3;
+        }
+        
+        .maze-control-btn:nth-child(5) {
+            grid-column: 2;
+        }
+        
+        @media (max-width: 768px) {
+            .game-title {
+                font-size: 2rem;
+            }
+            
+            .game-container {
+                width: 95%;
+                padding: 20px;
+            }
+            
+            .memory-game {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .memory-card {
+                width: 80px;
+                height: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts-container" id="heartsContainer"></div>
+    
+    <div class="game-container">
+        <div class="game-header">
+            <h1 class="game-title">Breakthrough Not Breakdown</h1>
+            <p class="game-subtitle">Navigate the journey of healing and self-discovery</p>
+        </div>
+        
+        <div class="progress-bar">
+            <div class="progress" id="progressBar"></div>
+        </div>
+        
+        <div class="level-info">
+            <div class="level-number">Level <span id="currentLevel">1</span> of 100</div>
+            <div class="level-title" id="levelTitle">The Beginning</div>
+        </div>
+        
+        <div class="game-area">
+            <div class="start-screen" id="startScreen">
+                <h2>Welcome to Your Healing Journey</h2>
+                <p class="level-description">This game will guide you through 100 levels of emotional growth and healing after a breakup. Each level presents a challenge or lesson to help you move forward stronger than before.</p>
+                <button class="start-btn" id="startBtn">Start Your Journey</button>
+            </div>
+            
+            <div class="level-content" id="levelContent" style="display: none;">
+                <p class="level-description" id="levelDescription"></p>
+                <div class="obstacle" id="obstacle"></div>
+                <div class="choices" id="choices"></div>
+                <div class="feedback" id="feedback"></div>
+                <button class="next-btn" id="nextBtn">Continue Your Journey</button>
+            </div>
+            
+            <div class="mini-game" id="miniGame">
+                <h3 class="mini-game-title" id="miniGameTitle"></h3>
+                <p class="mini-game-instruction" id="miniGameInstruction"></p>
+                <div id="miniGameContent"></div>
+                <button class="next-btn" id="nextMiniGameBtn" style="display: none;">Continue Your Journey</button>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button class="sound-toggle" id="soundToggle">
+                <i class="fas fa-volume-up" id="soundIcon"></i>
+            </button>
+            <div>
+                <button class="choice-btn" id="restartBtn" style="display: none; margin-right: 10px;">Restart Level</button>
+                <button class="choice-btn" id="skipBtn" style="display: none;">Skip Level</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="modal" id="gameCompleteModal">
+        <div class="modal-content">
+            <h2 class="modal-title">Congratulations!</h2>
+            <p class="modal-text">You've completed all 100 levels of your healing journey. You've grown stronger and wiser through each challenge. Remember, healing is a journey, not a destination.</p>
+            <button class="modal-btn" id="playAgainBtn">Play Again</button>
+        </div>
+    </div>
+    
+    <script>
+        // Game state
+        let currentLevel = 0;
+        let soundEnabled = true;
+        let gameStarted = false;
+        let levelCompleted = false;
+        let selectedLetters = [];
+        let wordToGuess = '';
+        let memoryCards = [];
+        let flippedCards = [];
+        let matchedPairs = 0;
+        let playerPosition = { x: 10, y: 10 };
+        let mazeWalls = [];
+        
+        // Sound effects
+        const sounds = {
+            correct: new Audio('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBTGH0fPTgjMGHm7A7+OZURE'),
+            incorrect: new Audio('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBTGH0fPTgjMGHm7A7+OZURE'),
+            levelComplete: new Audio('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBTGH0fPTgjMGHm7A7+OZURE'),
+            click: new Audio('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBTGH0fPTgjMGHm7A7+OZURE')
+        };
+        
+        // Text-to-speech function
+        function speak(text) {
+            if (!soundEnabled) return;
+            
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.rate = 1;
+                utterance.pitch = 1;
+                utterance.volume = 0.8;
+                speechSynthesis.speak(utterance);
+            }
+        }
+        
+        // Play sound effect
+        function playSound(soundName) {
+            if (!soundEnabled) return;
+            
+            if (sounds[soundName]) {
+                sounds[soundName].currentTime = 0;
+                sounds[soundName].play().catch(e => console.log('Audio play failed:', e));
+            }
+        }
+        
+        // Create floating hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            heart.style.opacity = Math.random() * 0.5 + 0.2;
+            document.getElementById('heartsContainer').appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 20000);
+        }
+        
+        // Create hearts periodically
+        setInterval(createHeart, 2000);
+        
+        // Level data
+        const levels = [
+            {
+                title: "The Beginning",
+                description: "Every journey starts with a single step. You've just gone through a breakup, and it feels like your world has fallen apart. What's the first thing you should do?",
+                obstacle: "You're feeling overwhelmed with emotions and don't know where to start.",
+                choices: [
+                    { text: "Reach out to friends and family for support", correct: true, feedback: "Great choice! Leaning on your support system is crucial during this time." },
+                    { text: "Isolate yourself and try to handle it alone", correct: false, feedback: "Isolating yourself can make the healing process harder. It's okay to ask for help." },
+                    { text: "Immediately try to get back with your ex", correct: false, feedback: "Rushing back into a relationship without reflection can lead to repeating the same patterns." }
+                ]
+            },
+            {
+                title: "Accepting Reality",
+                description: "Acceptance is the first step toward healing. You need to acknowledge that the relationship has ended.",
+                obstacle: "You find yourself constantly checking your phone, hoping for a message from your ex.",
+                choices: [
+                    { text: "Delete their number and social media to avoid temptation", correct: true, feedback: "Creating healthy boundaries is important for your healing process." },
+                    { text: "Keep checking your phone and hope they'll reach out", correct: false, feedback: "This keeps you stuck in the past and prevents you from moving forward." },
+                    { text: "Send them a message asking for another chance", correct: false, feedback: "Respecting the space after a breakup is crucial for both parties to heal." }
+                ]
+            },
+            {
+                title: "Dealing with Third Parties",
+                description: "Sometimes breakups involve other people. How you handle this situation can define your character.",
+                obstacle: "You've heard that your ex is already seeing someone new, and it feels like a betrayal.",
+                choices: [
+                    { text: "Focus on your own healing and growth", correct: true, feedback: "Your journey is about you, not what others are doing. Stay focused on your path." },
+                    { text: "Confront the new person in your ex's life", correct: false, feedback: "This will only create more drama and prolong your pain." },
+                    { text: "Try to make your ex jealous by dating someone quickly", correct: false, feedback: "Rebound relationships rarely work and often cause more pain in the long run." }
+                ]
+            },
+            {
+                title: "The Rebound Trap",
+                description: "Rebound relationships can be tempting but often lead to more heartache. Let's explore this further.",
+                obstacle: "Someone new shows interest in you, offering comfort and distraction from your pain.",
+                choices: [
+                    { text: "Take time to heal before jumping into a new relationship", correct: true, feedback: "Healing takes time. It's important to be whole before inviting someone new into your life." },
+                    { text: "Jump into the new relationship to forget your ex", correct: false, feedback: "Using someone else as a distraction isn't fair to them or to your healing process." },
+                    { text: "Lead the person on for emotional support without commitment", correct: false, feedback: "This is unfair to the other person and will only complicate your emotions further." }
+                ]
+            },
+            {
+                title: "Breaking Free from Games",
+                description: "After a breakup, it's easy to get caught up in mind games and manipulation. True healing means breaking free from these patterns.",
+                obstacle: "Your ex reaches out, sending mixed signals and playing with your emotions.",
+                choices: [
+                    { text: "Set clear boundaries and limit contact", correct: true, feedback: "Clear boundaries protect your emotional well-being and help you heal." },
+                    { text: "Play along and try to win the breakup game", correct: false, feedback: "Playing games only prolongs the pain and prevents genuine healing." },
+                    { text: "Drop everything and give them another chance immediately", correct: false, feedback: "Rushing back without addressing the issues that led to the breakup is a recipe for repeated heartbreak." }
+                ]
+            },
+            {
+                title: "Self-Reflection",
+                description: "Understanding your role in the relationship's end is crucial for growth. Let's reflect on what happened.",
+                obstacle: "You're struggling to understand why the relationship ended and what you could have done differently.",
+                choices: [
+                    { text: "Journal about your feelings and experiences to gain clarity", correct: true, feedback: "Self-reflection through journaling can provide valuable insights and help you process your emotions." },
+                    { text: "Blame yourself entirely for the breakup", correct: false, feedback: "Relationships end for many reasons. It's rarely one person's fault entirely." },
+                    { text: "Blame your ex entirely and refuse to acknowledge any part you played", correct: false, feedback: "Refusing to acknowledge your part prevents growth and may lead to repeating patterns." }
+                ]
+            },
+            {
+                title: "Rediscovering Yourself",
+                description: "Breakups can be an opportunity to reconnect with who you are outside of a relationship.",
+                obstacle: "You've lost touch with hobbies and interests you had before the relationship.",
+                choices: [
+                    { text: "Reconnect with old hobbies and explore new interests", correct: true, feedback: "Rediscovering yourself is a beautiful part of the healing process. Embrace this journey of self-discovery." },
+                    { text: "Stay focused on the relationship and what went wrong", correct: false, feedback: "Dwelling on the past keeps you stuck. Looking forward helps you heal." },
+                    { text: "Avoid activities that remind you of your ex", correct: false, feedback: "While it's good to create new routines, avoiding everything that reminds you of them isn't always practical or healthy." }
+                ]
+            },
+            {
+                title: "The Third Wheel Situation",
+                description: "Navigating social situations after a breakup can be challenging, especially when you feel like the third wheel.",
+                obstacle: "Your friends invite you to a gathering where your ex and their new partner will be present.",
+                choices: [
+                    { text: "Attend but focus on connecting with other friends", correct: true, feedback: "You can still enjoy social events by focusing on the people who support you." },
+                    { text: "Decline the invitation to avoid discomfort", correct: false, feedback: "While it's okay to prioritize your comfort, completely avoiding situations can limit your life." },
+                    { text: "Attend with the intention of making your ex jealous", correct: false, feedback: "Going with negative intentions will only bring more negativity into your life." }
+                ]
+            },
+            {
+                title: "Moving On Mentally",
+                description: "Moving on is as much a mental process as it is an emotional one. Your thoughts shape your reality.",
+                obstacle: "You find yourself constantly thinking about your ex and replaying memories in your mind.",
+                choices: [
+                    { text: "Practice mindfulness and redirect your thoughts when they wander", correct: true, feedback: "Mindfulness can help you stay present and reduce rumination on the past." },
+                    { text: "Indulge in the memories and allow yourself to wallow", correct: false, feedback: "While it's okay to grieve, constantly dwelling on memories can prevent healing." },
+                    { text: "Try to force yourself to stop thinking about them completely", correct: false, feedback: "Forcing thoughts away often makes them stronger. Acknowledging and gently redirecting is more effective." }
+                ]
+            },
+            {
+                title: "Creating New Routines",
+                description: "Breakups disrupt our daily lives. Creating new routines can provide stability and a sense of control.",
+                obstacle: "Your daily routine was closely intertwined with your ex, and now everything feels off.",
+                choices: [
+                    { text: "Create a new daily routine that supports your healing and growth", correct: true, feedback: "New routines can provide comfort and structure during a time of change." },
+                    { text: "Try to maintain the exact same routine you had before", correct: false, feedback: "Some routines may need to change to support your healing process." },
+                    { text: "Abandon all routines and live spontaneously", correct: false, feedback: "While spontaneity has its place, some structure can be grounding during emotional times." }
+                ]
+            },
+            {
+                title: "Word Scramble: HEALING",
+                description: "Unscramble the letters to form a word that represents your journey.",
+                obstacle: "The letters are all mixed up. Can you find the right order?",
+                type: "wordScramble",
+                word: "HEALING",
+                letters: ["H", "E", "A", "L", "I", "N", "G"]
+            },
+            {
+                title: "Memory Game: Healing Tools",
+                description: "Match the pairs of healing tools that can help you on your journey.",
+                obstacle: "Find the matching pairs to reveal the tools that will support your healing.",
+                type: "memoryGame",
+                cards: ["🧘", "📝", "👥", "🎨", "🧘", "📝", "👥", "🎨"]
+            },
+            {
+                title: "Maze: Finding Your Way",
+                description: "Navigate through the maze to find your way to healing. Each turn represents a choice in your journey.",
+                obstacle: "The path may seem confusing, but trust that you can find your way through.",
+                type: "mazeGame"
+            }
+        ];
+        
+        // Generate additional levels to reach 100
+        function generateAdditionalLevels() {
+            const additionalLevelTemplates = [
+                {
+                    title: "Facing Your Emotions",
+                    description: "Healing requires facing your emotions, not avoiding them.",
+                    obstacle: "You're experiencing intense sadness and don't know how to cope.",
+                    choices: [
+                        { text: "Allow yourself to feel the emotions without judgment", correct: true, feedback: "Acknowledging your feelings is the first step to processing them." },
+                        { text: "Distract yourself with activities to avoid feeling", correct: false, feedback: "Avoiding emotions only prolongs the healing process." },
+                        { text: "Turn to unhealthy coping mechanisms", correct: false, feedback: "Unhealthy coping mechanisms may provide temporary relief but will cause more problems long-term." }
+                    ]
+                },
+                {
+                    title: "The Power of Forgiveness",
+                    description: "Forgiveness is not for the other person; it's for you. Let's explore this concept.",
+                    obstacle: "You're holding onto anger and resentment toward your ex.",
+                    choices: [
+                        { text: "Work on forgiving for your own peace of mind", correct: true, feedback: "Forgiveness frees you from the burden of carrying anger and resentment." },
+                        { text: "Hold onto the anger as a form of protection", correct: false, feedback: "Holding onto anger hurts you more than anyone else." },
+                        { text: "Confront your ex to make them apologize", correct: false, feedback: "While an apology might be nice, your healing shouldn't depend on someone else's actions." }
+                    ]
+                },
+                {
+                    title: "Setting Healthy Boundaries",
+                    description: "Boundaries are essential for protecting your emotional well-being after a breakup.",
+                    obstacle: "Your ex keeps contacting you and asking to meet up, making it hard to move on.",
+                    choices: [
+                        { text: "Communicate your boundaries clearly and stick to them", correct: true, feedback: "Clear boundaries protect your healing process and show self-respect." },
+                        { text: "Agree to meet up to keep the peace", correct: false, feedback: "This can send mixed signals and make it harder for you to heal." },
+                        { text: "Ignore all contact without explanation", correct: false, feedback: "While limiting contact is good, clear communication about your boundaries is more respectful." }
+                    ]
+                },
+                {
+                    title: "The Art of Letting Go",
+                    description: "Letting go doesn't mean forgetting; it means choosing to move forward.",
+                    obstacle: "You're holding onto mementos and memories that keep you tied to the past.",
+                    choices: [
+                        { text: "Decide what to keep and what to let go of mindfully", correct: true, feedback: "Mindful curation of memories allows you to honor the past without being trapped by it." },
+                        { text: "Throw everything away in a fit of anger", correct: false, feedback: "Rash decisions made in anger can lead to regret later." },
+                        { text: "Keep everything exactly as it was", correct: false, feedback: "Keeping everything the same can make it harder to move forward and create a new life." }
+                    ]
+                },
+                {
+                    title: "Rebuilding Self-Esteem",
+                    description: "Breakups can damage our self-esteem. Rebuilding it is crucial for healing.",
+                    obstacle: "You're questioning your worth and attractiveness after the breakup.",
+                    choices: [
+                        { text: "Practice self-affirmations and focus on your strengths", correct: true, feedback: "Rebuilding self-esteem starts with recognizing your inherent worth." },
+                        { text: "Seek validation from others to feel better about yourself", correct: false, feedback: "External validation is temporary. True self-worth comes from within." },
+                        { text: "Compare yourself to others to see how you measure up", correct: false, feedback: "Comparison often leads to feeling worse about yourself. Everyone's journey is unique." }
+                    ]
+                }
+            ];
+            
+            // Generate 85 more levels by cycling through templates with variations
+            for (let i = 15; i < 100; i++) {
+                const template = additionalLevelTemplates[i % additionalLevelTemplates.length];
+                const level = JSON.parse(JSON.stringify(template)); // Deep clone
+                
+                // Add level number to title
+                level.title = `${level.title} (Level ${i + 1})`;
+                
+                // Vary the descriptions and obstacles slightly
+                level.description = `${level.description} This is level ${i + 1} of your healing journey.`;
+                level.obstacle = `${level.obstacle} This challenge appears in a new form as you progress.`;
+                
+                // Vary the feedback messages
+                level.choices.forEach(choice => {
+                    choice.feedback = `${choice.feedback} Remember this lesson as you continue your journey.`;
+                });
+                
+                // Add mini-games at regular intervals
+                if (i % 10 === 5) {
+                    level.type = "wordScramble";
+                    const words = ["GROWTH", "STRENGTH", "COURAGE", "WISDOM", "PEACE", "HOPE", "JOY", "TRUST"];
+                    const word = words[Math.floor(Math.random() * words.length)];
+                    level.word = word;
+                    level.letters = word.split('');
+                } else if (i % 10 === 0) {
+                    level.type = "memoryGame";
+                    const cardSets = [
+                        ["🌱", "🌻", "🌈", "⭐", "🌱", "🌻", "🌈", "⭐"],
+                        ["💪", "🧠", "❤️", "🌟", "💪", "🧠", "❤️", "🌟"],
+                        ["🌊", "🔥", "🌬️", "🌍", "🌊", "🔥", "🌬️", "🌍"]
+                    ];
+                    level.cards = cardSets[Math.floor(Math.random() * cardSets.length)];
+                } else if (i % 15 === 0) {
+                    level.type = "mazeGame";
+                }
+                
+                levels.push(level);
+            }
+        }
+        
+        // Generate additional levels
+        generateAdditionalLevels();
+        
+        // DOM elements
+        const startScreen = document.getElementById('startScreen');
+        const startBtn = document.getElementById('startBtn');
+        const levelContent = document.getElementById('levelContent');
+        const miniGame = document.getElementById('miniGame');
+        const currentLevelSpan = document.getElementById('currentLevel');
+        const levelTitle = document.getElementById('levelTitle');
+        const levelDescription = document.getElementById('levelDescription');
+        const obstacle = document.getElementById('obstacle');
+        const choices = document.getElementById('choices');
+        const feedback = document.getElementById('feedback');
+        const nextBtn = document.getElementById('nextBtn');
+        const nextMiniGameBtn = document.getElementById('nextMiniGameBtn');
+        const soundToggle = document.getElementById('soundToggle');
+        const soundIcon = document.getElementById('soundIcon');
+        const progressBar = document.getElementById('progressBar');
+        const gameCompleteModal = document.getElementById('gameCompleteModal');
+        const playAgainBtn = document.getElementById('playAgainBtn');
+        const restartBtn = document.getElementById('restartBtn');
+        const skipBtn = document.getElementById('skipBtn');
+        const miniGameTitle = document.getElementById('miniGameTitle');
+        const miniGameInstruction = document.getElementById('miniGameInstruction');
+        const miniGameContent = document.getElementById('miniGameContent');
+        
+        // Event listeners
+        startBtn.addEventListener('click', startGame);
+        nextBtn.addEventListener('click', nextLevel);
+        nextMiniGameBtn.addEventListener('click', nextLevel);
+        soundToggle.addEventListener('click', toggleSound);
+        playAgainBtn.addEventListener('click', restartGame);
+        restartBtn.addEventListener('click', restartLevel);
+        skipBtn.addEventListener('click', nextLevel);
+        
+        // Start the game
+        function startGame() {
+            gameStarted = true;
+            currentLevel = 0;
+            startScreen.style.display = 'none';
+            levelContent.style.display = 'block';
+            restartBtn.style.display = 'inline-block';
+            skipBtn.style.display = 'inline-block';
+            loadLevel();
+            speak("Welcome to your healing journey. Let's begin with level 1.");
+        }
+        
+        // Load a level
+        function loadLevel() {
+            if (currentLevel >= levels.length) {
+                completeGame();
+                return;
+            }
+            
+            levelCompleted = false;
+            feedback.style.display = 'none';
+            nextBtn.style.display = 'none';
+            nextMiniGameBtn.style.display = 'none';
+            
+            const level = levels[currentLevel];
+            currentLevelSpan.textContent = currentLevel + 1;
+            levelTitle.textContent = level.title;
+            
+            // Update progress bar
+            const progress = ((currentLevel + 1) / levels.length) * 100;
+            progressBar.style.width = `${progress}%`;
+            
+            if (level.type === "wordScramble") {
+                levelContent.style.display = 'none';
+                miniGame.style.display = 'flex';
+                loadWordScrambleGame(level);
+            } else if (level.type === "memoryGame") {
+                levelContent.style.display = 'none';
+                miniGame.style.display = 'flex';
+                loadMemoryGame(level);
+            } else if (level.type === "mazeGame") {
+                levelContent.style.display = 'none';
+                miniGame.style.display = 'flex';
+                loadMazeGame(level);
+            } else {
+                levelContent.style.display = 'block';
+                miniGame.style.display = 'none';
+                levelDescription.textContent = level.description;
+                obstacle.textContent = level.obstacle;
+                
+                // Clear previous choices
+                choices.innerHTML = '';
+                
+                // Add choice buttons
+                level.choices.forEach((choice, index) => {
+                    const button = document.createElement('button');
+                    button.classList.add('choice-btn');
+                    button.textContent = choice.text;
+                    button.addEventListener('click', () => selectChoice(index));
+                    choices.appendChild(button);
+                });
+                
+                speak(`Level ${currentLevel + 1}: ${level.title}. ${level.description}`);
+            }
+        }
+        
+        // Select a choice
+        function selectChoice(index) {
+            if (levelCompleted) return;
+            
+            playSound('click');
+            
+            const level = levels[currentLevel];
+            const choice = level.choices[index];
+            const buttons = choices.querySelectorAll('.choice-btn');
+            
+            // Disable all buttons
+            buttons.forEach(btn => {
+                btn.disabled = true;
+                if (btn === buttons[index]) {
+                    btn.classList.add(choice.correct ? 'correct' : 'incorrect');
+                }
+            });
+            
+            // Show feedback
+            feedback.textContent = choice.feedback;
+            feedback.classList.add(choice.correct ? 'correct' : 'incorrect');
+            feedback.style.display = 'block';
+            
+            // Play appropriate sound
+            playSound(choice.correct ? 'correct' : 'incorrect');
+            
+            // Speak feedback
+            speak(choice.feedback);
+            
+            levelCompleted = true;
+            
+            if (choice.correct) {
+                nextBtn.style.display = 'block';
+            }
+        }
+        
+        // Load word scramble game
+        function loadWordScrambleGame(level) {
+            miniGameTitle.textContent = level.title;
+            miniGameInstruction.textContent = level.description;
+            
+            selectedLetters = [];
+            wordToGuess = level.word;
+            
+            // Create scrambled letters
+            const scrambledLetters = [...level.letters].sort(() => Math.random() - 0.5);
+            
+            // Create letter tiles
+            miniGameContent.innerHTML = '';
+            const wordScramble = document.createElement('div');
+            wordScramble.classList.add('word-scramble');
+            
+            scrambledLetters.forEach(letter => {
+                const tile = document.createElement('div');
+                tile.classList.add('letter-tile');
+                tile.textContent = letter;
+                tile.addEventListener('click', () => selectLetter(tile, letter));
+                wordScramble.appendChild(tile);
+            });
+            
+            miniGameContent.appendChild(wordScramble);
+            
+            // Create word display
+            const wordDisplay = document.createElement('div');
+            wordDisplay.classList.add('word-display');
+            wordDisplay.textContent = selectedLetters.join('');
+            miniGameContent.appendChild(wordDisplay);
+            
+            // Create check button
+            const checkButton = document.createElement('button');
+            checkButton.classList.add('check-word-btn');
+            checkButton.textContent = 'Check Word';
+            checkButton.addEventListener('click', checkWord);
+            miniGameContent.appendChild(checkButton);
+            
+            speak(`Word scramble game: ${level.description}`);
+        }
+        
+        // Select a letter in word scramble game
+        function selectLetter(tile, letter) {
+            playSound('click');
+            
+            if (tile.classList.contains('selected')) {
+                // Deselect letter
+                tile.classList.remove('selected');
+                const index = selectedLetters.indexOf(letter);
+                if (index > -1) {
+                    selectedLetters.splice(index, 1);
+                }
+            } else {
+                // Select letter
+                tile.classList.add('selected');
+                selectedLetters.push(letter);
+            }
+            
+            // Update word display
+            const wordDisplay = miniGameContent.querySelector('.word-display');
+            wordDisplay.textContent = selectedLetters.join('');
+        }
+        
+        // Check the word in word scramble game
+        function checkWord() {
+            playSound('click');
+            
+            const wordDisplay = miniGameContent.querySelector('.word-display');
+            const checkButton = miniGameContent.querySelector('.check-word-btn');
+            
+            if (selectedLetters.join('') === wordToGuess) {
+                // Correct word
+                wordDisplay.style.color = '#06ffa5';
+                checkButton.textContent = 'Correct!';
+                checkButton.disabled = true;
+                playSound('correct');
+                speak(`Correct! The word is ${wordToGuess}.`);
+                nextMiniGameBtn.style.display = 'block';
+                levelCompleted = true;
+            } else {
+                // Incorrect word
+                wordDisplay.style.color = '#ff5e5b';
+                playSound('incorrect');
+                speak('That\'s not the right word. Try again.');
+                
+                // Reset after a delay
+                setTimeout(() => {
+                    wordDisplay.style.color = '';
+                    selectedLetters = [];
+                    wordDisplay.textContent = '';
+                    document.querySelectorAll('.letter-tile').forEach(tile => {
+                        tile.classList.remove('selected');
+                    });
+                }, 1500);
+            }
+        }
+        
+        // Load memory game
+        function loadMemoryGame(level) {
+            miniGameTitle.textContent = level.title;
+            miniGameInstruction.textContent = level.description;
+            
+            memoryCards = [...level.cards];
+            flippedCards = [];
+            matchedPairs = 0;
+            
+            // Shuffle cards
+            memoryCards.sort(() => Math.random() - 0.5);
+            
+            // Create memory game grid
+            miniGameContent.innerHTML = '';
+            const memoryGame = document.createElement('div');
+            memoryGame.classList.add('memory-game');
+            
+            memoryCards.forEach((card, index) => {
+                const cardElement = document.createElement('div');
+                cardElement.classList.add('memory-card');
+                cardElement.dataset.index = index;
+                cardElement.dataset.value = card;
+                cardElement.textContent = '?';
+                cardElement.addEventListener('click', () => flipCard(cardElement));
+                memoryGame.appendChild(cardElement);
+            });
+            
+            miniGameContent.appendChild(memoryGame);
+            
+            speak(`Memory game: ${level.description}`);
+        }
+        
+        // Flip a card in memory game
+        function flipCard(card) {
+            playSound('click');
+            
+            if (card.classList.contains('flipped') || card.classList.contains('matched') || flippedCards.length >= 2) {
+                return;
+            }
+            
+            card.classList.add('flipped');
+            card.textContent = card.dataset.value;
+            flippedCards.push(card);
+            
+            if (flippedCards.length === 2) {
+                setTimeout(checkMatch, 1000);
+            }
+        }
+        
+        // Check for a match in memory game
+        function checkMatch() {
+            const [card1, card2] = flippedCards;
+            
+            if (card1.dataset.value === card2.dataset.value) {
+                // Match found
+                card1.classList.add('matched');
+                card2.classList.add('matched');
+                matchedPairs++;
+                playSound('correct');
+                
+                if (matchedPairs === memoryCards.length / 2) {
+                    // All pairs matched
+                    speak('Congratulations! You\'ve matched all the pairs.');
+                    nextMiniGameBtn.style.display = 'block';
+                    levelCompleted = true;
+                }
+            } else {
+                // No match
+                card1.classList.remove('flipped');
+                card2.classList.remove('flipped');
+                card1.textContent = '?';
+                card2.textContent = '?';
+                playSound('incorrect');
+            }
+            
+            flippedCards = [];
+        }
+        
+        // Load maze game
+        function loadMazeGame(level) {
+            miniGameTitle.textContent = level.title;
+            miniGameInstruction.textContent = level.description;
+            
+            playerPosition = { x: 10, y: 10 };
+            
+            // Create maze
+            miniGameContent.innerHTML = '';
+            const mazeGame = document.createElement('div');
+            mazeGame.classList.add('maze-game');
+            
+            // Create player
+            const player = document.createElement('div');
+            player.classList.add('maze-player');
+            player.id = 'mazePlayer';
+            mazeGame.appendChild(player);
+            
+            // Create exit
+            const exit = document.createElement('div');
+            exit.classList.add('maze-exit');
+            mazeGame.appendChild(exit);
+            
+            // Create walls
+            mazeWalls = [
+                { x: 0, y: 0, width: 300, height: 10 }, // Top wall
+                { x: 0, y: 0, width: 10, height: 300 }, // Left wall
+                { x: 290, y: 0, width: 10, height: 300 }, // Right wall
+                { x: 0, y: 290, width: 300, height: 10 }, // Bottom wall
+                { x: 100, y: 0, width: 10, height: 200 }, // Vertical wall 1
+                { x: 200, y: 100, width: 10, height: 200 }, // Vertical wall 2
+                { x: 0, y: 100, width: 200, height: 10 }, // Horizontal wall 1
+                { x: 100, y: 200, width: 200, height: 10 } // Horizontal wall 2
+            ];
+            
+            mazeWalls.forEach(wall => {
+                const wallElement = document.createElement('div');
+                wallElement.classList.add('maze-wall');
+                wallElement.style.left = `${wall.x}px`;
+                wallElement.style.top = `${wall.y}px`;
+                wallElement.style.width = `${wall.width}px`;
+                wallElement.style.height = `${wall.height}px`;
+                mazeGame.appendChild(wallElement);
+            });
+            
+            miniGameContent.appendChild(mazeGame);
+            
+            // Create controls
+            const controls = document.createElement('div');
+            controls.classList.add('maze-controls');
+            
+            const upBtn = document.createElement('button');
+            upBtn.classList.add('maze-control-btn');
+            upBtn.innerHTML = '<i class="fas fa-arrow-up"></i>';
+            upBtn.addEventListener('click', () => movePlayer(0, -10));
+            
+            const leftBtn = document.createElement('button');
+            leftBtn.classList.add('maze-control-btn');
+            leftBtn.innerHTML = '<i class="fas fa-arrow-left"></i>';
+            leftBtn.addEventListener('click', () => movePlayer(-10, 0));
+            
+            const rightBtn = document.createElement('button');
+            rightBtn.classList.add('maze-control-btn');
+            rightBtn.innerHTML = '<i class="fas fa-arrow-right"></i>';
+            rightBtn.addEventListener('click', () => movePlayer(10, 0));
+            
+            const downBtn = document.createElement('button');
+            downBtn.classList.add('maze-control-btn');
+            downBtn.innerHTML = '<i class="fas fa-arrow-down"></i>';
+            downBtn.addEventListener('click', () => movePlayer(0, 10));
+            
+            controls.appendChild(upBtn);
+            controls.appendChild(leftBtn);
+            controls.appendChild(rightBtn);
+            controls.appendChild(downBtn);
+            
+            miniGameContent.appendChild(controls);
+            
+            // Add keyboard controls
+            document.addEventListener('keydown', handleKeyPress);
+            
+            speak(`Maze game: ${level.description}. Use the arrow buttons or keyboard arrows to navigate.`);
+        }
+        
+        // Handle keyboard input for maze game
+        function handleKeyPress(e) {
+            if (!levelContent.style.display || levelContent.style.display === 'none' && miniGame.style.display === 'flex') {
+                switch(e.key) {
+                    case 'ArrowUp':
+                        movePlayer(0, -10);
+                        break;
+                    case 'ArrowDown':
+                        movePlayer(0, 10);
+                        break;
+                    case 'ArrowLeft':
+                        movePlayer(-10, 0);
+                        break;
+                    case 'ArrowRight':
+                        movePlayer(10, 0);
+                        break;
+                }
+            }
+        }
+        
+        // Move player in maze game
+        function movePlayer(dx, dy) {
+            playSound('click');
+            
+            const player = document.getElementById('mazePlayer');
+            const newX = playerPosition.x + dx;
+            const newY = playerPosition.y + dy;
+            
+            // Check if new position is valid (not colliding with walls)
+            let validMove = true;
+            
+            for (const wall of mazeWalls) {
+                if (newX < wall.x + wall.width &&
+                    newX + 20 > wall.x &&
+                    newY < wall.y + wall.height &&
+                    newY + 20 > wall.y) {
+                    validMove = false;
+                    break;
+                }
+            }
+            
+            if (validMove) {
+                playerPosition.x = newX;
+                playerPosition.y = newY;
+                player.style.left = `${newX}px`;
+                player.style.top = `${newY}px`;
+                
+                // Check if player reached the exit
+                if (newX >= 270 && newX <= 280 && newY >= 270 && newY <= 280) {
+                    playSound('correct');
+                    speak('Congratulations! You\'ve found your way through the maze.');
+                    nextMiniGameBtn.style.display = 'block';
+                    levelCompleted = true;
+                    
+                    // Remove keyboard event listener
+                    document.removeEventListener('keydown', handleKeyPress);
+                }
+            }
+        }
+        
+        // Move to the next level
+        function nextLevel() {
+            playSound('levelComplete');
+            currentLevel++;
+            loadLevel();
+        }
+        
+        // Restart the current level
+        function restartLevel() {
+            playSound('click');
+            loadLevel();
+        }
+        
+        // Toggle sound
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            soundIcon.className = soundEnabled ? 'fas fa-volume-up' : 'fas fa-volume-mute';
+            speak(soundEnabled ? "Sound enabled" : "Sound disabled");
+        }
+        
+        // Complete the game
+        function completeGame() {
+            gameCompleteModal.style.display = 'flex';
+            speak("Congratulations! You've completed all 100 levels of your healing journey. You've grown stronger and wiser through each challenge. Remember, healing is a journey, not a destination.");
+        }
+        
+        // Restart the game
+        function restartGame() {
+            gameCompleteModal.style.display = 'none';
+            currentLevel = 0;
+            loadLevel();
+        }
+    </script>
+</body>
+</html>
